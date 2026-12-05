@@ -13,17 +13,17 @@
   },
   "emulators": {
     "auth": {
-      "port": 9099
+      "port": 8902
     },
     "functions": {
-      "port": 5001
+      "port": 7923
     },
     "firestore": {
-      "port": 8080
+      "port": 7883
     },
     "ui": {
       "enabled": true,
-      "port": 4000
+      "port": 3120
     }
   }
 }

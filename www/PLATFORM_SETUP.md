@@ -41,7 +41,7 @@ The arcade uses Firebase Authentication and Firestore in project `sign-up-login-
 
 ## Local emulator development
 
-When the site is opened from `localhost` or `127.0.0.1`, Firebase Auth, Firestore, and Functions connect to the local emulators configured in `firebase.json`. Local requests continue to use the Functions emulator; production requests use the Cloudflare Worker.
+When the site is opened from `localhost` or `127.0.0.1`, Firebase Auth, Firestore, and Functions connect to the local emulators configured in `firebase.json`: Auth on port `8902`, Functions on `7923`, Firestore on `7883`, and the Emulator UI on `3120`. Local requests continue to use the Functions emulator; production requests use the Cloudflare Worker.
 
 1. From the project folder, start the emulators:
    ```powershell

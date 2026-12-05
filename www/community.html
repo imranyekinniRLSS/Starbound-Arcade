@@ -33,6 +33,7 @@
                 <button class="hub-tab" type="button" role="tab" aria-selected="false" data-tab="leaderboard">Leaderboard</button>
                 <button class="hub-tab is-active" type="button" role="tab" aria-selected="true" data-tab="spotlight">Spotlight</button>
                 <button class="hub-tab" type="button" role="tab" aria-selected="false" data-tab="freeplay">Freeplay</button>
+                <button class="hub-tab" type="button" role="tab" aria-selected="false" data-tab="ios-tools">iOS Tools</button>
                 <button class="hub-tab" type="button" role="tab" aria-selected="false" data-tab="ranked">Ranked</button>
                 <button class="hub-tab" type="button" role="tab" aria-selected="false" data-tab="online">Online</button>
                 <button class="hub-tab" type="button" role="tab" aria-selected="false" data-tab="discover">Discover</button>
@@ -74,6 +75,51 @@
                     <a class="freeplay-card bot-card" href="game.html?game=catch&amp;opponent=bot"><span class="freeplay-icon">🤖</span><b>Bot practice</b><span>Race a local computer rival in Star Catcher.</span><em>Play vs. bot →</em></a>
                 </div>
                 <p class="hub-note">The bot is a local practice opponent. It does not submit scores or enter ranked leaderboards.</p>
+            </section>
+
+            <section class="hub-panel" role="tabpanel" data-panel="ios-tools" hidden>
+                <div class="hub-section-heading"><div><span class="game-overline">iOS SIDELOADING UTILITIES</span><h2>iOS sideloading tools</h2></div><p>Explore official sources for tools that help install and refresh apps on your own Apple devices.</p></div>
+                <div class="hub-section-heading"><div><span class="game-overline">ORIGINAL SAMPLE PROJECTS</span><h3>Starter apps</h3></div><p>Original, CC0 sample app source with an app-info plist and an install-manifest plist template for each.</p></div>
+                <div class="freeplay-grid">
+                    <article class="freeplay-card">
+                        <span class="freeplay-icon" aria-hidden="true">🔢</span>
+                        <b>Tap Counter</b>
+                        <span>A tiny offline counter with increment, decrement, and reset controls.</span>
+                        <a class="button button-quiet" href="ios-apps/tap-counter/App.swift" download>Download Swift source</a>
+                        <a class="button button-quiet" href="ios-apps/tap-counter/Info.plist" download>Download app Info.plist</a>
+                        <a class="button button-quiet" href="ios-apps/tap-counter/install-manifest.plist" download>Download install-manifest.plist</a>
+                    </article>
+                    <article class="freeplay-card">
+                        <span class="freeplay-icon" aria-hidden="true">⏱️</span>
+                        <b>Focus Timer</b>
+                        <span>A minimal local timer with start, pause, and reset controls.</span>
+                        <a class="button button-quiet" href="ios-apps/focus-timer/App.swift" download>Download Swift source</a>
+                        <a class="button button-quiet" href="ios-apps/focus-timer/Info.plist" download>Download app Info.plist</a>
+                        <a class="button button-quiet" href="ios-apps/focus-timer/install-manifest.plist" download>Download install-manifest.plist</a>
+                    </article>
+                </div>
+                <p class="hub-note">These original starter projects are not prebuilt IPA downloads. iOS requires an IPA built and signed with your Apple developer credentials; host both files over HTTPS and only then create an itms-services install link. See the <a href="ios-apps/README.md">build and signing guide</a>. Never install packages you don't trust.</p>
+                <div class="freeplay-grid">
+                    <a class="freeplay-card" href="https://altstore.io/" target="_blank" rel="noopener noreferrer">
+                        <span class="freeplay-icon" aria-hidden="true">🛍️</span>
+                        <b>AltStore</b>
+                        <span>An alternative app store with companion software for installing apps on iPhone and iPad.</span>
+                        <em>Visit official site ↗</em>
+                    </a>
+                    <a class="freeplay-card" href="https://sidestore.io/" target="_blank" rel="noopener noreferrer">
+                        <span class="freeplay-icon" aria-hidden="true">📲</span>
+                        <b>SideStore</b>
+                        <span>An on-device app installer with verified app sources and app refresh features.</span>
+                        <em>Visit official site ↗</em>
+                    </a>
+                    <a class="freeplay-card" href="https://sideloadly.io/" target="_blank" rel="noopener noreferrer">
+                        <span class="freeplay-icon" aria-hidden="true">💻</span>
+                        <b>Sideloadly</b>
+                        <span>A desktop utility for installing apps from a computer to supported Apple devices.</span>
+                        <em>Visit official site ↗</em>
+                    </a>
+                </div>
+                <p class="hub-note">These links go to the tools' official sites; Starbound Arcade does not host app files or signing manifests. Check each tool's requirements and only install apps you are authorized to use. SideInstaller is not listed because I could not verify its official source.</p>
             </section>
 
             <section class="hub-panel" role="tabpanel" data-panel="ranked" hidden>
