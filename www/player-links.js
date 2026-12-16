@@ -9,8 +9,12 @@ function addPlayerIdToLinks(publicId) {
         const url = new URL(link.href, window.location.href);
         if (url.origin !== window.location.origin
             || (url.pathname !== "/" && !url.pathname.endsWith(".html"))) return;
-        if (url.searchParams.get("player") === publicId) return;
-        url.searchParams.set("player", publicId);
+        const lenLang = url.pathname.endsWith("/community.html")
+            ? /\/LenLang$/i.test(url.searchParams.get("player") || "")
+            : false;
+        const playerValue = lenLang ? `${publicId}/LenLang` : publicId;
+        if (url.searchParams.get("player") === playerValue) return;
+        url.searchParams.set("player", playerValue);
         link.href = url.href;
     });
 }
@@ -54,7 +58,8 @@ export async function syncPlayerLink(user, displayName = user.displayName || "Pl
     }
 
     const currentUrl = new URL(window.location.href);
-    currentUrl.searchParams.set("player", result.publicId);
+    const lenLang = /\/LenLang$/i.test(currentUrl.searchParams.get("player") || "");
+    currentUrl.searchParams.set("player", lenLang ? `${result.publicId}/LenLang` : result.publicId);
     window.history.replaceState(window.history.state, "", currentUrl);
     activePublicId = result.publicId;
     addPlayerIdToLinks(result.publicId);

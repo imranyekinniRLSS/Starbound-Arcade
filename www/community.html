@@ -33,6 +33,7 @@
                 <button class="hub-tab" type="button" role="tab" aria-selected="false" data-tab="leaderboard">Leaderboard</button>
                 <button class="hub-tab is-active" type="button" role="tab" aria-selected="true" data-tab="spotlight">Spotlight</button>
                 <button class="hub-tab" type="button" role="tab" aria-selected="false" data-tab="freeplay">Freeplay</button>
+                <button class="hub-tab" type="button" role="tab" aria-selected="false" data-tab="lenlang">LenLang</button>
                 <button class="hub-tab" type="button" role="tab" aria-selected="false" data-tab="ios-tools">iOS Tools</button>
                 <button class="hub-tab" type="button" role="tab" aria-selected="false" data-tab="ranked">Ranked</button>
                 <button class="hub-tab" type="button" role="tab" aria-selected="false" data-tab="online">Online</button>
@@ -75,6 +76,36 @@
                     <a class="freeplay-card bot-card" href="game.html?game=catch&amp;opponent=bot"><span class="freeplay-icon">🤖</span><b>Bot practice</b><span>Race a local computer rival in Star Catcher.</span><em>Play vs. bot →</em></a>
                 </div>
                 <p class="hub-note">The bot is a local practice opponent. It does not submit scores or enter ranked leaderboards.</p>
+            </section>
+
+            <section class="hub-panel" role="tabpanel" data-panel="lenlang" hidden>
+                <div class="hub-section-heading"><div><span class="game-overline">CUSTOM LANGUAGE</span><h2>LenLang</h2></div><p>A small, readable language for building Starbound Arcade pages and games.</p></div>
+                <div class="lenlang-grid">
+                    <article class="lenlang-card lenlang-featured">
+                        <span class="freeplay-icon" aria-hidden="true">⌘</span>
+                        <span class="game-overline">LENLANG JUMP</span>
+                        <h3>Platformer, authored in LenLang</h3>
+                        <p>LenLang Jump uses a custom language source file for the arcade page, game catalog, platforms, coins, and goal.</p>
+                        <code class="lenlang-code">platformer.world("LenLang Jump") {
+  platform(145, 340, 130, 18)
+  coin(205, 300)
+  goal(740, 370)
+}</code>
+                        <div class="lenlang-actions">
+                            <a class="button button-primary" href="LenLang/star.lenl" download>Download source</a>
+                            <a class="button button-quiet" href="LenLang/README.md" target="_blank" rel="noopener noreferrer">Read the guide</a>
+                        </div>
+                    </article>
+                    <article class="lenlang-card">
+                        <span class="freeplay-icon" aria-hidden="true">◫</span>
+                        <h3>Run it locally</h3>
+                        <p>Open the LenLang project in Windows PowerShell, then start its Python interpreter.</p>
+                        <code class="lenlang-code">cd LenLang
+py box/interpreter.py star.lenl</code>
+                        <p class="hub-note">The interpreter opens the LenLang arcade in your browser and uses the modules inside <code>imports/</code>.</p>
+                    </article>
+                </div>
+                <p class="hub-note">LenLang is an original Starbound Arcade project for creative coding and game prototyping.</p>
             </section>
 
             <section class="hub-panel" role="tabpanel" data-panel="ios-tools" hidden>

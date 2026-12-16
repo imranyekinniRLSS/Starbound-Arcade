@@ -527,6 +527,14 @@ a { color: inherit; }
 .freeplay-card b { font-family: "Space Grotesk", sans-serif; font-size: 17px; }
 .freeplay-card > span:not(.freeplay-icon) { color: var(--muted); font-size: 12px; line-height: 1.5; }
 .freeplay-card em { margin-top: auto; color: #dfcfff; font-size: 12px; font-style: normal; font-weight: 700; }
+.lenlang-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(260px, .75fr); gap: 14px; }
+.lenlang-card { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; padding: 19px; border: 1px solid #ffffff17; border-radius: 16px; background: #ffffff08; }
+.lenlang-card h3 { margin: 0; font-family: "Space Grotesk", sans-serif; font-size: 19px; }
+.lenlang-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+.lenlang-featured { background: linear-gradient(145deg, #7558bb24, #ffffff08); }
+.lenlang-code { width: 100%; box-sizing: border-box; display: block; margin: 4px 0; padding: 14px; overflow-x: auto; border: 1px solid #ffffff12; border-radius: 10px; background: #09081780; color: #ddd4ff; font-family: Consolas, monospace; font-size: 11px; line-height: 1.7; white-space: pre-wrap; }
+.lenlang-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: auto; padding-top: 6px; }
+.lenlang-actions .button { min-height: 40px; padding: 0 14px; font-size: 12px; }
 .hub-note { margin: 19px 0 0; color: #9691ad; font-size: 11px; line-height: 1.7; }
 .hub-message { min-height: 18px; margin: 12px 0; color: #a8efd2; font-size: 12px; line-height: 1.5; }
 .hub-message.is-error { color: #ff9eaf; }
@@ -634,6 +642,7 @@ a { color: inherit; }
     .community-shell { width: min(590px, calc(100% - 30px)); }
     .community-shell .arcade-heading { margin-top: 32px; }
     .spotlight-grid { grid-template-columns: 1fr; }
+    .lenlang-grid { grid-template-columns: 1fr; }
     .spotlight-card { min-height: 155px; }
     .hub-section-heading { align-items: flex-start; flex-direction: column; gap: 9px; }
     .hub-section-heading > p { text-align: left; }

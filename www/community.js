@@ -74,6 +74,8 @@ let movePending = false;
 let matchExpiryTimer = null;
 let matchCountdownTimer = null;
 let arcadeLeaderboardRequest = 0;
+const initialParams = new URLSearchParams(window.location.search);
+const initialLenLangMode = /\/LenLang$/i.test(initialParams.get("player") || "");
 
 function showMessage(id, text, error = false) {
     const element = document.getElementById(id);
@@ -92,6 +94,18 @@ function activateTab(tabName) {
     if (tabName === "create") {
         window.location.assign("editor.html");
         return;
+    }
+
+    const url = new URL(window.location.href);
+    if (tabName === "lenlang") {
+        const playerId = url.searchParams.get("player")?.replace(/\/LenLang$/i, "") || "";
+        if (/^[a-f0-9]{32}$/i.test(playerId)) {
+            url.searchParams.set("player", `${playerId}/LenLang`);
+            window.history.replaceState(window.history.state, "", url);
+        }
+    } else if (/\/LenLang$/i.test(url.searchParams.get("player") || "")) {
+        url.searchParams.set("player", (url.searchParams.get("player") || "").replace(/\/LenLang$/i, ""));
+        window.history.replaceState(window.history.state, "", url);
     }
 
     for (const tab of tabs) {
@@ -729,6 +743,7 @@ onAuthStateChanged(auth, (user) => {
     document.getElementById("settings-player-name").textContent = user.email || user.displayName || "Signed-in player";
     loading.hidden = true;
     app.hidden = false;
+    if (initialLenLangMode) activateTab("lenlang");
     syncPlayerLink(user, user.displayName || user.email?.split("@")[0] || "Player")
         .then(loadSchedule)
         .catch((error) => showMessage("schedule-message", `Could not set up your player link: ${error.message}`, true));

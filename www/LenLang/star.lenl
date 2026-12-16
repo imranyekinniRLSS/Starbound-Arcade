@@ -1,0 +1,35 @@
+$head [
+<all>;
+file(star);
+import [
+arcadeSite
+] from arcade.lenl as arcade;
+import [
+platformer
+] from platformer.lenl as platformer;
+import [
+keyboard
+] from keyboard.lenl as keyboard;
+]
+
+int main() {
+arcade.site("Starbound Arcade") {
+game("LenLang Jump", "Collect the star coins, jump between floating platforms, and reach the flag.", "play");
+game("Asteroid Dash", "Dodge the space rocks and see how long you can survive.", "soon");
+game("Moonbase Builder", "Build a tiny home among the stars.", "soon");
+}
+
+platformer.world("LenLang Jump") {
+player(40, 350)
+platform(0, 410, 800, 70)
+platform(145, 340, 130, 18)
+platform(330, 280, 125, 18)
+platform(505, 225, 125, 18)
+coin(205, 300)
+coin(390, 240)
+coin(565, 185)
+goal(740, 370)
+}
+return 0;
+}
+end.file(star);
