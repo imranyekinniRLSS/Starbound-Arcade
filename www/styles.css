@@ -18,6 +18,8 @@ body {
     min-width: 320px;
     min-height: 100vh;
     margin: 0;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
     background:
         radial-gradient(ellipse at 16% 26%, rgba(117, 73, 211, .22), transparent 37%),
         radial-gradient(ellipse at 86% 72%, rgba(29, 160, 201, .12), transparent 34%),

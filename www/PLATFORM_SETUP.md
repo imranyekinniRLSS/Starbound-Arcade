@@ -2,6 +2,22 @@
 
 The arcade uses Firebase Authentication and Firestore in project `sign-up-login-82aee`. The production API runs on a Cloudflare Worker so Firebase Cloud Functions billing is not required. Cloudflare Workers and Firestore still have their own free-plan quotas and limits.
 
+## iOS app
+
+The iOS app is a Capacitor wrapper around the same responsive website in `www/`. Its bundle identifier is `com.starboundarcade.app`. iOS builds require macOS and Xcode; a Windows machine can edit the project and run the GitHub Actions simulator build, but cannot sign or run an iPhone build locally.
+
+1. On a Mac, install the npm dependencies and sync the native project:
+   ```sh
+   npm ci
+   npm run ios:sync
+   npm run ios:open
+   ```
+2. In Firebase Console, add an iOS app to the existing Firebase project with bundle ID `com.starboundarcade.app`. Keep the Web app config in `www/firebase.js` in sync with the Firebase project. Email/password authentication continues to use the site's Firebase Web SDK.
+3. Run `.github/workflows/ios-ipa.yml` from the GitHub Actions tab (or push a matching change to `main`) to build and download an unsigned IPA artifact. It is not installable on an iPhone until signed. For physical-device installs or TestFlight, configure Apple signing in Xcode or add a signing workflow with your Apple Developer certificates and provisioning profile.
+4. Google sign-in currently uses the website popup flow, which is not configured for native iOS. Use email/password until native Google sign-in and its Firebase iOS URL scheme are configured.
+
+The `.github/workflows/ios.yml` workflow builds the iOS Simulator app. The `.github/workflows/ios-ipa.yml` workflow builds and uploads the unsigned iOS device IPA.
+
 ## Production setup without Firebase billing
 
 1. Make sure Firebase Authentication and Cloud Firestore are enabled in the Firebase project. Keep the project on the Firebase Spark plan; do not deploy Cloud Functions.
