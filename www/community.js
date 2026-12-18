@@ -738,6 +738,12 @@ onAuthStateChanged(auth, (user) => {
         window.location.replace(`index.html${window.location.search}`);
         return;
     }
+    if (user.email && !user.emailVerified) {
+        const verificationUrl = new URL("index.html", window.location.href);
+        verificationUrl.searchParams.set("verifyEmail", "1");
+        window.location.replace(`${verificationUrl.pathname}${verificationUrl.search}`);
+        return;
+    }
     currentUser = user;
     document.getElementById("community-player").textContent = user.displayName || user.email || "Player";
     document.getElementById("settings-player-name").textContent = user.email || user.displayName || "Signed-in player";

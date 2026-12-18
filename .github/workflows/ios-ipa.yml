@@ -31,6 +31,23 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Install Firebase iOS configuration
+        env:
+          GOOGLE_SERVICE_INFO_PLIST_BASE64: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST_BASE64 }}
+        run: |
+          test -n "$GOOGLE_SERVICE_INFO_PLIST_BASE64" || {
+            echo "Missing GOOGLE_SERVICE_INFO_PLIST_BASE64 repository secret."
+            exit 1
+          }
+          printf '%s' "$GOOGLE_SERVICE_INFO_PLIST_BASE64" \
+            | base64 --decode > ios/App/App/GoogleService-Info.plist
+          plutil -lint ios/App/App/GoogleService-Info.plist
+          BUNDLE_ID=$(/usr/libexec/PlistBuddy -c 'Print :BUNDLE_ID' ios/App/App/GoogleService-Info.plist)
+          test "$BUNDLE_ID" = "com.starbound.arcade.app" || {
+            echo "Firebase plist bundle ID does not match the iOS app."
+            exit 1
+          }
+
       - name: Sync Capacitor iOS project
         run: npm run ios:sync
 
@@ -52,12 +69,12 @@ jobs:
           test -d "$APP_PATH"
           mkdir -p "$RUNNER_TEMP/ipa/Payload"
           ditto "$APP_PATH" "$RUNNER_TEMP/ipa/Payload/App.app"
-          (cd "$RUNNER_TEMP/ipa" && ditto -c -k --sequesterRsrc --keepParent Payload Starbound-Arcade-unsigned.ipa)
+          (cd "$RUNNER_TEMP/ipa" && ditto -c -k --sequesterRsrc --keepParent Payload Starbound-Arcade.ipa)
 
-      - name: Upload unsigned IPA
+      - name: Upload IPA for signing
         uses: actions/upload-artifact@v4
         with:
-          name: starbound-arcade-unsigned-ipa
-          path: ${{ runner.temp }}/ipa/Starbound-Arcade-unsigned.ipa
+          name: starbound-arcade-ipa
+          path: ${{ runner.temp }}/ipa/Starbound-Arcade.ipa
           if-no-files-found: error
           retention-days: 7

@@ -1,6 +1,14 @@
 const fullscreenButtons = document.querySelectorAll("[data-fullscreen-target]");
-const fullscreenMessage = document.createElement("p");
+const isNativeApp = Boolean(
+    window.androidBridge
+    || window.webkit?.messageHandlers?.bridge
+    || window.Capacitor?.isNativePlatform?.()
+);
 
+if (isNativeApp) {
+    fullscreenButtons.forEach((button) => button.remove());
+} else {
+const fullscreenMessage = document.createElement("p");
 fullscreenMessage.className = "fullscreen-message";
 fullscreenMessage.setAttribute("role", "status");
 fullscreenMessage.setAttribute("aria-live", "polite");
@@ -50,3 +58,4 @@ document.addEventListener("fullscreenerror", () => {
     fullscreenMessage.textContent = "The browser could not change fullscreen mode.";
 });
 updateFullscreenButtons();
+}

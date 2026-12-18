@@ -4,7 +4,7 @@ The arcade uses Firebase Authentication and Firestore in project `sign-up-login-
 
 ## iOS app
 
-The iOS app is a Capacitor wrapper around the same responsive website in `www/`. Its bundle identifier is `com.starboundarcade.app`. iOS builds require macOS and Xcode; a Windows machine can edit the project and run the GitHub Actions simulator build, but cannot sign or run an iPhone build locally.
+The iOS app is a Capacitor wrapper around the same responsive app in `www/`. Its bundle identifier is set in `capacitor.config.json`. iOS builds require macOS and Xcode; a Windows machine can edit the project and run the GitHub Actions simulator build, but cannot sign or run an iPhone build locally.
 
 1. On a Mac, install the npm dependencies and sync the native project:
    ```sh
@@ -12,9 +12,9 @@ The iOS app is a Capacitor wrapper around the same responsive website in `www/`.
    npm run ios:sync
    npm run ios:open
    ```
-2. In Firebase Console, add an iOS app to the existing Firebase project with bundle ID `com.starboundarcade.app`. Keep the Web app config in `www/firebase.js` in sync with the Firebase project. Email/password authentication continues to use the site's Firebase Web SDK.
+2. In Firebase Console, add an iOS app to the existing Firebase project with the bundle ID configured in `capacitor.config.json`. Keep the Web app config in `www/firebase.js` in sync with the Firebase project. Email/password authentication continues to use the site's Firebase Web SDK, and email/password accounts must verify their email before using the arcade.
 3. Run `.github/workflows/ios-ipa.yml` from the GitHub Actions tab (or push a matching change to `main`) to build and download an unsigned IPA artifact. It is not installable on an iPhone until signed. For physical-device installs or TestFlight, configure Apple signing in Xcode or add a signing workflow with your Apple Developer certificates and provisioning profile.
-4. Google sign-in currently uses the website popup flow, which is not configured for native iOS. Use email/password until native Google sign-in and its Firebase iOS URL scheme are configured.
+4. Google sign-in currently uses the website popup flow, which is not configured for native iOS and is hidden in the app. Use email/password until native Google sign-in and its Firebase iOS URL scheme are configured. Website-only fullscreen controls, ads, and the web app manifest are omitted in the native shell.
 
 The `.github/workflows/ios.yml` workflow builds the iOS Simulator app. The `.github/workflows/ios-ipa.yml` workflow builds and uploads the unsigned iOS device IPA.
 
@@ -78,7 +78,7 @@ When the site is opened from `localhost` or `127.0.0.1`, Firebase Auth, Firestor
 - Account settings are in the hub's Settings tab. Account deletion requires typing `DELETE`, confirming the account password, and reauthenticating. It permanently removes the Firebase account, profile, created levels, comments, reports, matchmaking entries, match records, and ranked score records.
 - To publish these backend and leaderboard changes, deploy the website, Cloudflare Worker (`cloudflare-worker`), and Firestore indexes from the project root (`firebase deploy --only firestore:indexes`). Deploy the Firebase Functions too when using the local emulator/Functions backend.
 - Deploy the updated Cloudflare Worker backend before the site files; player-profile responses must include `publicId`.
-- Use `Fullscreen website` to expand any arcade page or `Fullscreen game` inside the 3D game stage to expand any game. Press `Escape` or use the same button to exit.
+- On the website, use `Fullscreen website` to expand an arcade page or `Fullscreen game` inside the 3D game stage to expand a game. The Capacitor app omits browser fullscreen controls.
 - Press `P` or `Escape`, or use the Pause button, to pause and resume. Sound can be toggled in the game controls.
 - Power-ups grant a temporary star-score boost in Star Catcher or a one-hit shield in the survival and jumping games. Meteor Dash includes fast, standard, and heavy meteors.
 - Browser personal bests are stored in that browser's local storage. They are separate from server-validated online leaderboard scores.

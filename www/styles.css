@@ -261,6 +261,11 @@ a { color: inherit; }
 .play-link { margin: 9px 0 3px; }
 .form-message { min-height: 18px; margin: 12px 0 0; color: #96f0cf; font-size: 12px; line-height: 1.5; }
 .form-message.is-error { color: #ff9eaf; }
+.email-verification-card { padding: 18px 0 0; }
+.email-verification-card .button { margin-top: 9px; }
+.email-verification-card strong { color: #e6dcff; overflow-wrap: anywhere; }
+.native-app body { overscroll-behavior-y: none; }
+.native-app input, .native-app textarea, .native-app select { font-size: 16px; }
 .card-footer { margin: 18px 0 0; color: var(--muted); font-size: 12px; text-align: center; }
 .card-footer a { color: #d7c3ff; font-weight: 700; text-decoration: none; }
 .card-footer a:hover { text-decoration: underline; }

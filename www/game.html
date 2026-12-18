@@ -7,7 +7,7 @@
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="manifest" href="site.webmanifest">
     <title>Arcade | Starbound Arcade</title>
-    <link rel="stylesheet" href="styles.css?v=20261025">
+    <link rel="stylesheet" href="styles.css?v=20261217">
 </head>
 <body>
     <main class="page-shell game-shell arcade-shell">
@@ -115,6 +115,7 @@
         <footer class="site-footer"><span>✦</span> BUILT FOR YOUR NEXT LITTLE ADVENTURE · &copy; 2026 STARBOUND DEVELOPING INC · <a href="https://discord.com/channels/1564610896939057192/1564610897706623078" target="_blank" rel="noopener noreferrer">Join our Discord</a> · <a href="LICENSE.md">LICENSE</a></footer>
     </main>
 
+    <script type="module" src="native-shell.js"></script>
     <script type="module" src="fullscreen.js"></script>
     <script type="module">
         import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
@@ -1234,6 +1235,12 @@
             window.__starboundAuthResolved = true;
             if (!user) {
                 window.location.replace(`index.html${window.location.search}`);
+                return;
+            }
+            if (user.email && !user.emailVerified) {
+                const verificationUrl = new URL("index.html", window.location.href);
+                verificationUrl.searchParams.set("verifyEmail", "1");
+                window.location.replace(`${verificationUrl.pathname}${verificationUrl.search}`);
                 return;
             }
             authenticated = true;

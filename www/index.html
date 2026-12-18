@@ -7,10 +7,9 @@
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="manifest" href="site.webmanifest">
     <title>Sign In | Starbound Arcade</title>
-    <link rel="stylesheet" href="styles.css?v=20261029">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1241796960264724"
-     crossorigin="anonymous"></script>
-     <meta name="google-adsense-account" content="ca-pub-1241796960264724">
+    <link rel="stylesheet" href="styles.css?v=20261217">
+    <script data-website-only-src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1241796960264724"></script>
+    <meta name="google-adsense-account" content="ca-pub-1241796960264724">
 </head>
 <body>
     <main class="page-shell">
@@ -66,30 +65,57 @@
                     <a class="button button-quiet button-full" href="game.html">Play the 3D games</a>
                     <button id="sign-out" class="button button-quiet button-full" type="button">Sign out</button>
                 </div>
+                <div id="email-verification-panel" class="email-verification-card" hidden>
+                    <div class="card-icon" aria-hidden="true">✉</div>
+                    <p class="card-kicker">ONE QUICK CHECK</p>
+                    <h2>Verify your email</h2>
+                    <p class="card-description">Verify <strong id="verification-email"></strong> using the link in your inbox. If you need a link, tap Resend below.</p>
+                    <button id="check-email-verification" class="button button-primary button-full" type="button">I've verified my email</button>
+                    <button id="resend-verification-email" class="button button-quiet button-full" type="button">Resend verification email</button>
+                    <button id="verification-sign-out" class="button button-quiet button-full" type="button">Sign out</button>
+                    <p id="verification-message" class="form-message" role="status" aria-live="polite"></p>
+                </div>
             </div>
         </section>
 
         <footer class="site-footer"><span>✦</span> MADE FOR YOUR NEXT LITTLE ADVENTURE · &copy; 2026 STARBOUND DEVELOPING INC · <a href="https://discord.com/channels/1564610896939057192/1564610897706623078" target="_blank" rel="noopener noreferrer">Join our Discord</a> · <a href="LICENSE.md">LICENSE</a></footer>
     </main>
+    <script type="module" src="native-shell.js"></script>
     <script type="module" src="fullscreen.js"></script>
     <script type="module">
         import { GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-auth.js";
         import { auth, isLocalDevelopment, isNativeApp } from "./firebase.js";
+        import { configureEmailVerification } from "./email-verification.js";
         import { syncPlayerLink } from "./player-links.js";
 
         const loadingPanel = document.getElementById("auth-loading");
         const signedOutPanel = document.getElementById("signed-out-panel");
         const signedInPanel = document.getElementById("signed-in-panel");
+        const verificationPanel = document.getElementById("email-verification-panel");
         const signInForm = document.getElementById("sign-in-form");
         const googleSignInButton = document.getElementById("google-sign-in");
         const message = document.getElementById("auth-message");
         const signOutButton = document.getElementById("sign-out");
+        const verificationSignOutButton = document.getElementById("verification-sign-out");
+        const setVerificationEmail = configureEmailVerification({
+            emailElement: document.getElementById("verification-email"),
+            messageElement: document.getElementById("verification-message"),
+            resendButton: document.getElementById("resend-verification-email"),
+            checkButton: document.getElementById("check-email-verification"),
+            onVerified: () => window.location.replace("community.html")
+        });
 
         onAuthStateChanged(auth, (user) => {
             loadingPanel.hidden = true;
+            const needsVerification = Boolean(user?.email && !user.emailVerified);
             signedOutPanel.hidden = Boolean(user);
-            signedInPanel.hidden = !user;
+            signedInPanel.hidden = !user || needsVerification;
+            verificationPanel.hidden = !needsVerification;
             if (user) {
+                if (needsVerification) {
+                    setVerificationEmail(user);
+                    return;
+                }
                 document.getElementById("display-name").textContent = user.displayName || user.email || "player";
                 syncPlayerLink(user, user.displayName || user.email?.split("@")[0] || "Player")
                     .then(() => { document.getElementById("player-link-message").textContent = ""; })
@@ -157,8 +183,16 @@
                 message.classList.add("is-error");
             }
         });
+
+        verificationSignOutButton.addEventListener("click", async () => {
+            try {
+                await signOut(auth);
+            } catch (error) {
+                const status = document.getElementById("verification-message");
+                status.textContent = `Could not sign out: ${error.message}`;
+                status.classList.add("is-error");
+            }
+        });
     </script>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1241796960264724"
-     crossorigin="anonymous"></script>
 </body>
 </html>
