@@ -40,6 +40,23 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Install Firebase iOS configuration
+        env:
+          GOOGLE_SERVICE_INFO_PLIST_BASE64: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST_BASE64 }}
+        run: |
+          test -n "$GOOGLE_SERVICE_INFO_PLIST_BASE64" || {
+            echo "Missing GOOGLE_SERVICE_INFO_PLIST_BASE64 repository secret."
+            exit 1
+          }
+          printf '%s' "$GOOGLE_SERVICE_INFO_PLIST_BASE64" \
+            | base64 --decode > ios/App/App/GoogleService-Info.plist
+          plutil -lint ios/App/App/GoogleService-Info.plist
+          BUNDLE_ID=$(/usr/libexec/PlistBuddy -c 'Print :BUNDLE_ID' ios/App/App/GoogleService-Info.plist)
+          test "$BUNDLE_ID" = "com.starbound.arcade.app" || {
+            echo "Firebase plist bundle ID does not match the iOS app."
+            exit 1
+          }
+
       - name: Sync Capacitor iOS project
         run: npm run ios:sync
 

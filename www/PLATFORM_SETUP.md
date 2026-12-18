@@ -13,8 +13,9 @@ The iOS app is a Capacitor wrapper around the same responsive app in `www/`. Its
    npm run ios:open
    ```
 2. In Firebase Console, add an iOS app to the existing Firebase project with the bundle ID configured in `capacitor.config.json`. Keep the Web app config in `www/firebase.js` in sync with the Firebase project. Email/password authentication continues to use the site's Firebase Web SDK, and email/password accounts must verify their email before using the arcade.
-3. Run `.github/workflows/ios-ipa.yml` from the GitHub Actions tab (or push a matching change to `main`) to build and download an unsigned IPA artifact. It is not installable on an iPhone until signed. For physical-device installs or TestFlight, configure Apple signing in Xcode or add a signing workflow with your Apple Developer certificates and provisioning profile.
-4. Google sign-in currently uses the website popup flow, which is not configured for native iOS and is hidden in the app. Use email/password until native Google sign-in and its Firebase iOS URL scheme are configured. Website-only fullscreen controls, ads, and the web app manifest are omitted in the native shell.
+3. Add a repository Actions secret named `GOOGLE_SERVICE_INFO_PLIST_BASE64` containing the base64-encoded `GoogleService-Info.plist` for that iOS app. Both iOS workflows need it to compile the native target.
+4. Run `.github/workflows/ios-ipa.yml` from the GitHub Actions tab (or push a matching change to `main`) to build and download an unsigned IPA artifact. It is not installable on an iPhone until signed. For physical-device installs or TestFlight, configure Apple signing in Xcode or add a signing workflow with your Apple Developer certificates and provisioning profile.
+5. Google sign-in currently uses the website popup flow, which is not configured for native iOS and is hidden in the app. Use email/password until native Google sign-in and its Firebase iOS URL scheme are configured. Website-only fullscreen controls, ads, and the web app manifest are omitted in the native shell.
 
 The `.github/workflows/ios.yml` workflow builds the iOS Simulator app. The `.github/workflows/ios-ipa.yml` workflow builds and uploads the unsigned iOS device IPA.
 
